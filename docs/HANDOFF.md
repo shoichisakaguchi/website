@@ -1,16 +1,35 @@
 # HANDOFF — rdrp.io
 
-最終更新: 2026-11-12 / セッション: eeda8497
+最終更新: 2026-11-24 / セッション: 73c2d894
 
 このファイルはセッション間の引き継ぎ用。安定した設計事実は `AGENTS.md` に、
 ここには「いまどこまで進んでいて、次に何をするか」だけを書く。
+
+## 2026-11-16〜24 にやったこと（本番反映済み）
+
+- **2027 の日付をサイトから外した（2026-11-21）。** ViBioM が 15-17 March に動く案が出て、Summit も
+  12-13 のまま／18-19（木金・会場は空き、Maria が予約前）のどちらかで未決。表示は「March 2027」だけ。
+  `startDate`/`endDate` を消し、本文と共有画像（`ogImage-march.png`）から日を外し、ViBioM の 9-11 March も外した。
+  **決まったら戻す:** `src/content/summits/rdrp-summit-2027.mdoc` に `startDate`/`endDate`、本文の日付、
+  共有画像に日付（`ogImage-march.png` を基に Arial Bold 42 / Arial 40、ベースライン y=512 で描き直した。
+  元画像は git 履歴 `e7e3430` の `ogImage.png`）。新しいファイル名にするとプレビューのキャッシュを避けられる。
+  盤の ⏳ `rdrp2027-dates-20261121`（期日 11/28）。Marco は「Shoichi に合わせる」と言い、オーナーは
+  「どちらでも参加する」と返した（自分の都合で決めないで、の趣旨）。
+  オーナーの出張（3/15 Tübingen 招待講演、3/16 復路便）との衝突は Dropbox `がっかい/20270309-15_ドイツ出張` 側の話で、
+  mini germany セッションに伝達済み（既読は未確認）。
+- **JC 2026-11-27 Katarina Bačnik を公開。** chair Laura Patino・Milica Raco、主リンク crayvir-2（GitHub）、
+  関連論文2本（Related paper 表記：トークは1本の論文ではなく進行中の研究のため）、アブストは話者の原文。
+  `eventTz: Europe/Ljubljana` を `JOURNAL_CLUB_TIMEZONES_EXTRA` に追加。録画は可（公開2週間）。
+  **録画が出たら** `recordingUrl` と `recordingUntil`（12/11前後）を入れる。盤の ⏳ `jc-bacnik-recording-20261127`（期日 11/30）。
+- **トップの JC 欄を名乗らせた。** 見出し "RNA Virus Journal Club"（旧 "Stay connected…" は下の一行）、
+  バッジ "Next Meeting" → "Next Talk"。Summit の真下で無名の "Next Meeting" が Summit の会合に読めたため（Codex も独立に同意見）。
 
 ## いまの状態（2026-11-12）
 
 **RdRp Summit 2027 は Upcoming として本番に出ている。**オーガナイザー一覧は載せていない。
 委員会は当面決まらないので、名前を出さずに日程と場所だけで先に公開する段（Save the date）を挟んだ。
 
-- `phase: Preview`（画面上の表示は Upcoming。`src/utils/summitPhase.ts`）。日程は 2027-03-12〜13、Jena とオンライン。
+- `phase: Preview`（画面上の表示は Upcoming。`src/utils/summitPhase.ts`）。日程は ~~2027-03-12〜13~~ 未確定（上の 11-21 の節）、Jena とオンライン。
   ViBioM 2027（3/9-11）のサテライト。旧記述の「3/7-11」は誤りだった（Dropbox のフォルダ名だけ旧日程のまま）。
 - トップ: サミットのカード（ロゴ｜日付・場所）が先頭で、About は小見出しにしてその下。`src/pages/index.astro`。
 - ロゴ: 2026-11-12 に Option 1 に決定（Lana 作・最終投票の青いポリメラーゼ版）。Lana の最新版はバナーの日付も 12-13 に直っている。日付行なしの透過ワイド版を
