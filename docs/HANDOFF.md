@@ -1,22 +1,19 @@
 # HANDOFF — rdrp.io
 
-最終更新: 2026-11-24 / セッション: 73c2d894
+最終更新: 2026-11-27
 
 このファイルはセッション間の引き継ぎ用。安定した設計事実は `AGENTS.md` に、
 ここには「いまどこまで進んでいて、次に何をするか」だけを書く。
 
 ## 2026-11-16〜24 にやったこと（本番反映済み）
 
-- **2027 の日付をサイトから外した（2026-11-21）。** ViBioM が 15-17 March に動く案が出て、Summit も
-  12-13 のまま／18-19（木金・会場は空き、Maria が予約前）のどちらかで未決。表示は「March 2027」だけ。
-  `startDate`/`endDate` を消し、本文と共有画像（`ogImage-march.png`）から日を外し、ViBioM の 9-11 March も外した。
-  **決まったら戻す:** `src/content/summits/rdrp-summit-2027.mdoc` に `startDate`/`endDate`、本文の日付、
-  共有画像に日付（`ogImage-march.png` を基に Arial Bold 42 / Arial 40、ベースライン y=512 で描き直した。
-  元画像は git 履歴 `e7e3430` の `ogImage.png`）。新しいファイル名にするとプレビューのキャッシュを避けられる。
-  盤の ⏳ `rdrp2027-dates-20261121`（期日 11/28）。Marco は「Shoichi に合わせる」と言い、オーナーは
-  「どちらでも参加する」と返した（自分の都合で決めないで、の趣旨）。
-  オーナーの出張（3/15 Tübingen 招待講演、3/16 復路便）との衝突は Dropbox `がっかい/20270309-15_ドイツ出張` 側の話で、
-  mini germany セッションに伝達済み（既読は未確認）。
+- **2027 の日付を 18-19 March で戻した（2026-11-27）。** Marco（Slack, 11/27）: 「ViBioM officially on
+  march 15-17. We have the 150 ppl room for march 18-19」。`startDate`/`endDate` を 2027-03-18/19 に、本文に
+  18-19 March と ViBioM の 15-17 March を入れ、共有画像を `ogImage-18-19.png` に差し替えた（e7e3430 の
+  `ogImage.png` の日付行だけを Arial Bold 40.5 で「18-19」に描き直し、元の文字の外枠に合わせた）。
+  経緯: 11/21 に ViBioM が 15-17 に動く案が出て、日付を一度「March 2027」だけにしていた（54b3538）。
+  オーナーの出張（3/15 Tübingen 招待講演、3/16 復路便）との衝突は Dropbox `がっかい/20270309-15_ドイツ出張` 側で
+  見直しが要る（18-19 に Jena にいる必要がある）。
 - **JC 2026-11-27 Katarina Bačnik を公開。** chair Laura Patino・Milica Raco、主リンク crayvir-2（GitHub）、
   関連論文2本（Related paper 表記：トークは1本の論文ではなく進行中の研究のため）、アブストは話者の原文。
   `eventTz: Europe/Ljubljana` を `JOURNAL_CLUB_TIMEZONES_EXTRA` に追加。録画は可（公開2週間）。
@@ -30,12 +27,12 @@
 委員会は当面決まらないので、名前を出さずに日程と場所だけで先に公開する段（Save the date）を挟んだ。
 
 - `phase: Preview`（画面上の表示は Upcoming。`src/utils/summitPhase.ts`）。日程は ~~2027-03-12〜13~~ 未確定（上の 11-21 の節）、Jena とオンライン。
-  ViBioM 2027（3/9-11）のサテライト。旧記述の「3/7-11」は誤りだった（Dropbox のフォルダ名だけ旧日程のまま）。
+  ViBioM 2027（当初 3/9-11、2026-11-27 に 3/15-17 で確定）のサテライト。旧記述の「3/7-11」は誤りだった（Dropbox のフォルダ名だけ旧日程のまま）。
 - トップ: サミットのカード（ロゴ｜日付・場所）が先頭で、About は小見出しにしてその下。`src/pages/index.astro`。
 - ロゴ: 2026-11-12 に Option 1 に決定（Lana 作・最終投票の青いポリメラーゼ版）。Lana の最新版はバナーの日付も 12-13 に直っている。日付行なしの透過ワイド版を
   `public/images/summits/hero/rdrp-summit-2027/logo.webp` に置き、エントリの `logo` 欄で使う。
   下書き PNG と AI ファイルはリポジトリの外（`~/Projects/rdrp-design/logo_2027/`）。
-- 共有画像: 2027 は `public/images/og/summits/rdrp-summit-2027/ogImage-march.png`（ロゴ＋「March 2027」・場所、1200×630）。2026-11-21 に ViBioM の日程変更で日付を外した（日が決まったら日付入りに戻す）。
+- 共有画像: 2027 は `public/images/og/summits/rdrp-summit-2027/ogImage-18-19.png`（ロゴ＋「18-19 March 2027」・場所、1200×630）。日付が変わるたびにファイル名も変える（リンクプレビューのキャッシュ避け）。
   サミットが Upcoming / Live の間は**トップページも同じ画像を共有する**。Keystatic の共有画像はそのまま使う方式に変えた
   （未設定のサミットだけ自動生成カード）。2025 は旧カードを画像として保存し直したので見た目は同じ。
 - スラッグを `rdrp-summit-YYYY` に戻し、2026-02 の改名で壊れていた旧 URL（サミット3件、JC 6件、記事2件）を
