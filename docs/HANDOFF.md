@@ -1,9 +1,38 @@
 # HANDOFF — rdrp.io
 
-最終更新: 2026-11-27
+最終更新: 2026-11-30
 
 このファイルはセッション間の引き継ぎ用。安定した設計事実は `AGENTS.md` に、
 ここには「いまどこまで進んでいて、次に何をするか」だけを書く。
+
+## 2026-11-30: Bačnik 回の録画を公開し、Milica の所属を Ostrava に直した（本番反映済み）
+
+- 録画: YouTube 限定公開 https://youtu.be/epbAR1MMF_8（RdRp Summit チャンネル、再生リスト
+  「RNA Virus Journal Club」）。元の Zoom ローカル録画 `RVJC/20261127/GMT20261127-130406_Recording_1920x1080.mp4`
+  の **92.69秒〜1760.5秒**を切り出した（27:48）。頭は座長 Laura の紹介を落とし、演者の
+  "good afternoon to everybody" から始まる。末尾は "thank you for your attention." まで。
+  完成版とサムネは `~/Dropbox/omc/RdRp_Summit/RVJC/20261127_Bacnik.mp4` / `20261127_Bacnik_thumb.png`。
+- 記事に `recordingUrl` と `recordingUntil: 2026-12-11`（開催から2週間、前回までと同じ）を入れた。
+- ⭐ **9/25 の申し送りが効いた。** 録画は共有画面だけで、参加者のタイルも表示名も入っていない。
+  **クロップが不要になり、編集は前後を切るだけで済んだ**（9/25 は 950x534 まで縮んでいた）。
+- **編集の手順**（毎月発生するので書いておく）。Zoom のキーフレームは30秒おきなので無劣化カットはできない。
+  `ffmpeg -ss <秒> -i IN -t <長さ> -c:v libx264 -preset medium -crf 20 -tune stillimage -c:a aac -b:a 128k -movflags +faststart`
+  で 77MB / 1920x1080。`-tune stillimage` はスライド向け。
+  - ⚠ **切る秒は波形で決める。**`whisper-cli`（`~/.local/share/whisper-models/ggml-large-v3-turbo.bin`）に
+    `-ml 1 -sow` を付けると語ごとの時刻が出る。ただし**文頭に "And" を補う癖がある**ので、
+    文字起こしだけで判断すると前の語が残る。50ms ごとの RMS を出して、谷の底（今回は 92.69）で切った。
+  - 全体の見当は `-vf "fps=1/60,scale=480:-1,tile=6x5"` の一覧画像が速い。1枚でスライド全部を見渡せる。
+- ⚠ **公開の同意は演者からは取れていない。** Slack で聞いたのは座長の2人で、
+  Milica の "Fine by me"（11/28）だけが返事。Laura は未返信。**Katarina は Slack にいない**ので、
+  本人への連絡は Milica 経由だった。オーナーが「OK と解釈してよい」と判断して 11/30 に公開した。
+  ⚠ 中身は未発表寄り（候補ゲノムセグメント11本・この夏の米国サンプル・組織病理）。
+  本人から申し出があれば**すぐ下ろす**こと。
+- **Milica Raco が University of Ostrava（チェコ）に移った。** 根拠は**セミナー前の雑談の録音**
+  （本人: "I just started my new position at University of Ostrava in the Czech Republic"、BSL-3 の施設、
+  Phytophthora の研究は継続）。公開プロフィール（Google Scholar・ResearchGate）は**まだ Oregon State のまま**なので
+  web 検索では裏が取れない。`people/milica-raco.yaml` と 11/27 の記事の座長欄を直した。
+  ⚠ `2025-12-11` と `2026-02-12` の記事、Archived の `rdrp-summit-2025` は**当時の所属なので直さない**。
+  学部・研究室名は本人が言っていないので未確定。
 
 ## 2026-11-16〜24 にやったこと（本番反映済み）
 
@@ -17,7 +46,7 @@
 - **JC 2026-11-27 Katarina Bačnik を公開。** chair Laura Patino・Milica Raco、主リンク crayvir-2（GitHub）、
   関連論文2本（Related paper 表記：トークは1本の論文ではなく進行中の研究のため）、アブストは話者の原文。
   `eventTz: Europe/Ljubljana` を `JOURNAL_CLUB_TIMEZONES_EXTRA` に追加。録画は可（公開2週間）。
-  **録画が出たら** `recordingUrl` と `recordingUntil`（12/11前後）を入れる。盤の ⏳ `jc-bacnik-recording-20261127`（期日 11/30）。
+  録画は **2026-11-30 に公開**（上の 11/30 の節）。盤の ⏳ `jc-bacnik-recording-20261127` は閉じた。
 - **トップの JC 欄を名乗らせた。** 見出し "RNA Virus Journal Club"（旧 "Stay connected…" は下の一行）、
   バッジ "Next Meeting" → "Next Talk"。Summit の真下で無名の "Next Meeting" が Summit の会合に読めたため（Codex も独立に同意見）。
 
@@ -440,6 +469,7 @@ Zoom のローカル録画は**録画者の Zoom ウィンドウのサイズと�
 | id | due | 何 |
 |---|---|---|
 | `jc-20260925-video-removal` | 2026-10-09 | **Heli への約束の履行。** YouTube から `yqdF7g1Lxlg` を削除する |
+| `jc-20261127-video-removal` | 2026-12-11 | **Katarina への約束の履行。** YouTube から `epbAR1MMF_8` を削除する |
 | `rdrp-jc-20261008-entry` | 2026-10-05 | 10/8 の JC をサイトに出す（告知確定待ち・Neri の所在も要確認） |
 
 ⚠ **`jc-20260925-video-removal` は 9/17 の節に「盤にある」と書かれていたが実在しなかった**
